@@ -1,0 +1,30 @@
+# Cấu hình chung cho Dự báo giá/biến động crypto
+seed: 42
+test_split_ratio: 0.2
+validation_split_ratio: 0.1
+
+# Đường dẫn thư mục
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  models: "outputs/models/"
+  reports: "reports/"                  # Báo cáo cuối (final_report.pdf) — cùng cấp với outputs/
+  executed_notebooks: "outputs/executed_notebooks/"  # Notebook đã chạy (pipeline)
+  figures: "outputs/figures/"
+  tables: "outputs/tables/"
+
+# Tham số cơ bản cho các phương pháp khai phá và mô hình hoá
+hyperparams:
+  # ARIMA baseline cho chuỗi thời gian
+  arima:
+    p: 5
+    d: 1
+    q: 0
+  # K-Means cho phân cụm coin
+  kmeans:
+    n_clusters: 4
+    init: "k-means++"
+  # Luật kết hợp cho tình trạng coin
+  association_rules:
+    min_support: 0.05
+    min_confidence: 0.5
